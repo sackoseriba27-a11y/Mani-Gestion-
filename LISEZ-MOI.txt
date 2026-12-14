@@ -1,0 +1,19 @@
+MANI VOLAILLES GESTION v2.2.5 — FICHIERS POUR GITHUB PAGES
+
+Fichiers à déposer à la RACINE du dépôt GitHub :
+- index.html (application complète)
+- mani-volailles-logo.png (logo de marque)
+- mani-volailles-icon.png (icône de l'application)
+- manifest.webmanifest (installation PWA)
+- sw.js (cache hors connexion)
+
+Sur GitHub depuis Android :
+1. Ouvrir le dépôt GitHub.
+2. Appuyer sur Add file / Ajouter un fichier, puis Upload files.
+3. Sélectionner les 5 fichiers ci-dessus (pas le dossier ZIP).
+4. Vérifier qu'ils apparaissent à la racine, au même niveau que index.html.
+5. Appuyer sur Commit changes.
+6. Dans Settings > Pages, choisir la branche main et le dossier / (root), puis Save.
+7. Ouvrir l'adresse GitHub Pages du dépôt.
+
+IMPORTANT : garder une sauvegarde de l'ancienne application et tester les anciennes données avant de remplacer l'ancienne version.
