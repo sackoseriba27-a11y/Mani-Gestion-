@@ -1,19 +1,27 @@
-MANI VOLAILLES GESTION v2.2.5 — FICHIERS POUR GITHUB PAGES
+MANI VOLAILLES GESTION v2.2.5 — PACK COMPLET POUR GITHUB PAGES
 
-Fichiers à déposer à la RACINE du dépôt GitHub :
-- index.html (application complète)
-- mani-volailles-logo.png (logo de marque)
-- mani-volailles-icon.png (icône de l'application)
-- manifest.webmanifest (installation PWA)
-- sw.js (cache hors connexion)
+Contenu du ZIP :
+- index.html : application complète
+- sw.js : service worker avec mise en cache hors connexion renforcée
+- manifest.webmanifest : paramètres d’installation PWA
+- mani-volailles-icon.png : icône 512x512
+- mani-volailles-icon-192.png : icône 192x192
+- mani-volailles-logo.png : logo de l’application
+- LISEZ-MOI.txt : ces instructions
 
-Sur GitHub depuis Android :
-1. Ouvrir le dépôt GitHub.
-2. Appuyer sur Add file / Ajouter un fichier, puis Upload files.
-3. Sélectionner les 5 fichiers ci-dessus (pas le dossier ZIP).
-4. Vérifier qu'ils apparaissent à la racine, au même niveau que index.html.
-5. Appuyer sur Commit changes.
-6. Dans Settings > Pages, choisir la branche main et le dossier / (root), puis Save.
-7. Ouvrir l'adresse GitHub Pages du dépôt.
+INSTALLATION / MISE À JOUR SUR GITHUB (Android)
+1. Décompresser ce ZIP sur le téléphone.
+2. Ouvrir le dépôt GitHub Mani-Gestion-.
+3. Dans le dépôt, choisir Add file > Upload files.
+4. Envoyer les fichiers contenus dans le ZIP directement à la racine du dépôt (pas le dossier qui les contient).
+5. Vérifier que index.html, sw.js, manifest.webmanifest et les trois images apparaissent au même niveau.
+6. Valider avec Commit changes.
+7. Ouvrir l’application avec Internet et attendre le chargement complet.
+8. Fermer puis rouvrir l’application une fois en ligne afin que le nouveau service worker prenne le contrôle.
+9. Tester ensuite le mode avion.
 
-IMPORTANT : garder une sauvegarde de l'ancienne application et tester les anciennes données avant de remplacer l'ancienne version.
+IMPORTANT
+- Ne supprime pas les données du site et ne désinstalle pas l’application existante.
+- Le fichier index.html conserve le stockage local de cette version.
+- Les données enregistrées dans le navigateur restent sur le téléphone ; le ZIP ne contient pas les données personnelles de l’exploitation.
+- Le cache hors connexion doit être testé sur le téléphone après publication. Ce ZIP ne garantit pas à lui seul que toutes les fonctions seront opérationnelles hors connexion sur chaque appareil.
