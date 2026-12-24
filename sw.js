@@ -1,5 +1,5 @@
-/* Mani Volailles Gestion v2.2.5 — service worker hors connexion */
-const CACHE_NAME = 'mani-volailles-gestion-v2-2-5-offline-3';
+/* Mani Volailles Gestion v2.2.6 — service worker hors connexion */
+const CACHE_NAME = 'mani-volailles-gestion-v2-2-6-offline-1';
 const APP_FILES = [
   './',
   './index.html',

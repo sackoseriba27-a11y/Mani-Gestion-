@@ -1,4 +1,4 @@
-MANI VOLAILLES GESTION v2.2.5 — PACK COMPLET POUR GITHUB PAGES
+MANI VOLAILLES GESTION v2.2.6 — PACK COMPLET POUR GITHUB PAGES
 
 Contenu du ZIP :
 - index.html : application complète
@@ -25,3 +25,11 @@ IMPORTANT
 - Le fichier index.html conserve le stockage local de cette version.
 - Les données enregistrées dans le navigateur restent sur le téléphone ; le ZIP ne contient pas les données personnelles de l’exploitation.
 - Le cache hors connexion doit être testé sur le téléphone après publication. Ce ZIP ne garantit pas à lui seul que toutes les fonctions seront opérationnelles hors connexion sur chaque appareil.
+
+
+Mise à jour v2.2.6 :
+- Les dépenses de chaque lot d’achat-revente (aliment, médicaments, litière, eau/électricité, main-d’œuvre, transport supplémentaire et autres frais) sont enregistrées séparément.
+- Le coût de revient par poulet tient compte des frais d’achat, des dépenses d’engraissement et des mortalités.
+- Des prix conseillés avec marges de 10 à 30 % sont proposés pour la vente vivante.
+- Lorsque des poulets sont abattus et que le poids est saisi, l’application propose aussi des prix conseillés au kilogramme en tenant compte des frais d’abattage.
+- Les données déjà enregistrées sont conservées ; ne supprimez pas les données de l’application pour installer cette mise à jour.
