@@ -307,7 +307,7 @@ const s=stats();if(!s.cpp)return empty('🧮','Enregistrez un lot et des dépens
 const mr=s.nb?s.mo/s.nb:0.05,vend=sum(db.ventes.filter(r=>r.type===TV[0]),r=>r.qte)+sum(db.abat,r=>r.nb),def=Math.round(vend/Math.max(1,db.lots.length))||s.el,dem=+D.dem||def;
 const prod=Math.ceil(dem*1.05/(1-mr)),prix=s.cpp*(1+D.m/100),net=prod*(1-mr),ben=net*(prix-s.cpp),pm=+D.pm;
 let mk='';if(pm)mk=prix>pm?`<p class="neg">Votre prix idéal dépasse celui du marché (${F(pm)}). Réduisez vos coûts ou justifiez le prix (qualité, livraison).</p>`:`<p class="pos">Au prix du marché, votre marge serait de ${N((pm-s.cpp)/s.cpp*100)} %.</p>`;
-return `<p>📦 <b>Production conseillée :</b> ${prod} poussins pour environ ${N(net,0)} poulets (mortalité prévue ${N(mr*100)} %).</p><p>🏷️ <b>Prix de vente conseillé :</b> ${F(prix)} par poulet (coût ${F(s.cpp)} + marge ${D.m} %).</p>${mk}<p>💵 <b>Capital nécessaire :</b> ${F(net*s.cpp)} · <b>Bénéfice prévu :</b> ${F(ben)}</p><p>🔁 <b>Réinvestir :</b> ${F(Math.max(0,ben)*D.re/100)} · 🏦 <b>Épargner :</b> ${F(Math.max(0,ben)*D.ep/100)} · reste : ${F(Math.max(0,ben)*(100-D.re-D.ep)/100)}</p><div class="sub">Demande de départ : ${def} poulets par cycle (calculée selon vos ventes).</div>`;
+return `<p>📦 <b>Production conseillée :</b> ${prod} poussins pour environ ${N(net,0)} poulets (mortalité prévue ${N(mr*100)} %).</p><p>🏷️ <b>Prix de vente conseillé :</b> ${F(prix)} par poulet (coût complet moyen ${F(s.cpp)} + marge ${D.m} %).</p><div class="sub">Ce coût complet reprend les coûts enregistrés au tableau de bord : poussins et aliment (${F(s.cl)}), autres achats (${F(sm('achats'))}), dépenses (${F(sm('dep'))}) et santé (${F(sm('sante'))}). Coût total : ${F(s.cost)} ÷ ${N(s.el,0)} poulets survivants.</div>${mk}<p>💵 <b>Capital nécessaire :</b> ${F(net*s.cpp)} · <b>Bénéfice prévu :</b> ${F(ben)}</p><p>🔁 <b>Réinvestir :</b> ${F(Math.max(0,ben)*D.re/100)} · 🏦 <b>Épargner :</b> ${F(Math.max(0,ben)*D.ep/100)} · reste : ${F(Math.max(0,ben)*(100-D.re-D.ep)/100)}</p><div class="sub">Demande de départ : ${def} poulets par cycle (calculée selon vos ventes).</div>`;
 }
 function ia(){
 const s=stats(),L=ps('lots'),al=[];
@@ -663,7 +663,7 @@ return `<div class="home"><section class="hero"><div class="lg"><img src="${LOGO
 <div class="kpis">${kpi('🐔','Poulets vivants',N(Math.max(0,sv),0))}${kpi('🥩','Viande en stock',N(Math.max(0,vm))+' kg')}${kpi('🤝','Créances clients',F(Math.max(0,s.cr)),s.cr>0?'neg':'')}${kpi('📝','Commandes à livrer',pend)}</div>
 <div class="quick">${quick.map(b=>`<button class="qa" style="--sc:${b[3]}" onclick="go('${b[2]}')"><i>${b[0]}</i>${b[1]}</button>`).join('')}<button class="qa qa-gold" onclick="go('prix')"><i>💰</i><span>Prix &amp; bénéfices<small>Calculez vos prix de vente et votre bénéfice</small></span></button></div>
 ${rap()}
-${SECTIONS.slice(1).map(x=>`<section class="sec" style="--sc:${x.c}"><h3><span>${x.ic}</span>${x.n}</h3><p class="sub">${x.d}</p><div class="chips">${x.tabs.map(t=>`<button class="chip" onclick="go('${t[0]}')">${t[1]} ${t[2]}</button>`).join('')}</div></section>`).join('')}<section class="creator-credit"><strong>MANI VOLAILLE GESTION</strong>Application conçue et développée par <b>SERIBA SACKO</b><small>Promoteur de Mani Volailles · Version 2.2.4</small></section></div>`}
+${SECTIONS.slice(1).map(x=>`<section class="sec" style="--sc:${x.c}"><h3><span>${x.ic}</span>${x.n}</h3><p class="sub">${x.d}</p><div class="chips">${x.tabs.map(t=>`<button class="chip" onclick="go('${t[0]}')">${t[1]} ${t[2]}</button>`).join('')}</div></section>`).join('')}<section class="creator-credit"><strong>MANI VOLAILLE GESTION</strong>Application conçue et développée par <b>SERIBA SACKO</b><small>Promoteur de Mani Volailles · Version 2.2.7</small></section></div>`}
 function cmdKpi(k,v){return `<div class="card"><div class="k">${k}</div><b>${v}</b></div>`}
 function commandesP(){
  const rows=[...db.commandes].sort((a,b)=>(b.date||'').localeCompare(a.date||''));
@@ -851,7 +851,7 @@ function rvOperation(e){
  }catch(err){console.error('Erreur lors de l’enregistrement achat-revente :',err);alert('Une erreur technique a empêché l’enregistrement. Vérifie les champs et réessaie.');return false}
 }
 
-/* ===== v2.2.5 : calculateur de prix de vente et de bénéfices ===== */
+/* ===== v2.2.7 : coût complet de production et rattachement des charges au lot ===== */
 const PX_KEY=KEY+'_prixcalc',PX_TAUX=[10,15,20,25,30],PX_FRAIS=[['transport','🚚 Transport'],['abattage','🔪 Abattage'],['emballage','📦 Emballage'],['mo','👷 Main-d’œuvre'],['autres','➕ Autres frais']];
 let PX={lot:'',arr:25,poids:'',test:'',testKg:'',ex:{}};
 try{const r=JSON.parse(localStorage.getItem(PX_KEY)||'null');if(r&&typeof r==='object')PX=Object.assign(PX,r);if(!PX.ex||typeof PX.ex!=='object'||Array.isArray(PX.ex))PX.ex={}}catch(e){}
@@ -859,6 +859,17 @@ const pxSauve=()=>{try{localStorage.setItem(PX_KEY,JSON.stringify(PX))}catch(e){
 const pxNum=v=>{const x=parseFloat(String(v==null?'':v).replace(/\s/g,'').replace(',','.'));return Number.isFinite(x)&&x>0?x:0};
 const pxArrondi=(x,pas)=>pas>1?Math.ceil(x/pas-1e-9)*pas:Math.round(x);
 const pxF=x=>N(Math.round(x),0);
+function pxAttribuerCharge(k,id){
+ const r=(db[k]||[]).find(x=>String(x.id)===String(id)),l=db.lots.find(x=>String(x.id)===String(PX.lot));
+ if(!r||!l||r.lot){alert('Cette opération est introuvable ou déjà rattachée à un lot.');return false;}
+ const montant=M[k]&&M[k].tot?M[k].tot(r):0,lib=M[k]&&M[k].l?M[k].l(r):'Dépense';
+ if(!confirm('Rattacher « '+lib+' » ('+F(montant)+') au lot « '+l.nom+' » ? Cette opération ne sera pas dupliquée.'))return false;
+ const avant=JSON.parse(JSON.stringify(db));r.lot=l.id;if(!save()){db=avant;return false;}render();return false;
+}
+function pxChargesNonAttribuees(){
+ const ks=['achats','dep','sante'];
+ return ks.flatMap(k=>(db[k]||[]).filter(r=>!r.lot).map(r=>({k,r,m:M[k].tot(r),lib:M[k].l(r)}))).filter(x=>x.m>0);
+}
 function pxCoutLot(l){
  const isLot=r=>String(r.lot||'')===String(l.id);
  const A=db.achats.filter(isLot),D=db.dep.filter(isLot),S=db.sante.filter(isLot);
@@ -887,7 +898,9 @@ function pxTop(){const r=pxCalcul();if(!r)return'';
   const detCats=Object.entries(c.cats).sort((a,b)=>b[1]-a[1]).map(([k,v])=>L('&nbsp;&nbsp;↳ '+esc(k),F(v),'sub2')).join('');
   const detEx=PX_FRAIS.filter(f=>pxNum(r.ex[f[0]])>0).map(f=>L('&nbsp;&nbsp;↳ '+f[1],F(pxNum(r.ex[f[0]])),'sub2')).join('');
   const attrib=c.nonAlim.length?`<div class="pxwarn"><b>Rattacher un achat d’aliment à ce lot</b><p class="pxsm">Sélectionnez uniquement un achat réellement destiné à ce lot. Le stock général ne sera pas modifié ; l’achat sera simplement affecté à ce lot.</p><label>Achat non affecté<select id="pxEntreeAliment">${c.nonAlim.map(a=>`<option value="${esc(a.id)}">${esc(a.note||'Achat sans libellé')} · ${N(a.kg)} kg · ${F((+a.kg||0)*(+a.pk||0))} FCFA · ${esc(a.date||'')}</option>`).join('')}</select></label><button class="btn alt" type="button" onclick="pxAttribuerSelection()">🔗 Affecter cet achat au lot</button></div>`:'';
-  return `${warn.map(w=>`<div class="pxwarn">⚠️ ${w}</div>`).join('')}${attrib}<div class="pxs"><table class="pxt">${L('Poussins ('+N(c.nb,0)+' × '+pxF(+r.l.cp||0)+')',F(c.poussins))}${L('Aliment consommé ('+N(+r.l.ali||0)+' kg × '+pxF(+r.l.pa||0)+')',F(c.aliment))}${L('Santé et produits vétérinaires',F(c.sante))}${L('Autres achats rattachés au lot',F(c.achats))}${L('Dépenses rattachées au lot',F(c.dep))}${detCats}${L('Frais supplémentaires saisis ci-dessus',F(r.extras))}${detEx}${L('COÛT TOTAL DU LOT',F(r.total),'tot')}${L('Poussins reçus',N(c.nb,0))}${L('Mortalité',N(c.mort,0))}${L('Poulets survivants',N(r.S,0),'tot')}${L('COÛT DE REVIENT D’UN POULET',r.S?F(r.C):'–','tot')}</table></div>${c.vendus>0?`<p class="pxsm">Déjà vendus vivants et rattachés à ce lot : ${N(c.vendus,0)} poulet(s).</p>`:''}${c.nonAttr>0?`<p class="pxsm">Achats, dépenses et frais de santé <b>non rattachés à un lot</b> : ${F(c.nonAttr)}. Ils ne sont pas comptés ici. Rattachez uniquement les opérations qui concernent ce lot dans leur module.</p>`:''}`}
+  const chargesLibres=pxChargesNonAttribuees();
+  const attribCharges=chargesLibres.length?`<div class="pxwarn"><b>⚠️ Dépenses enregistrées mais non rattachées à un lot</b><p class="pxsm">Le tableau de bord les comptabilise dans les coûts totaux. Pour les intégrer au prix de revient de ce lot, rattachez ici uniquement celles qui concernent réellement ce lot. Chaque opération ne sera comptée qu’une seule fois.</p>${chargesLibres.map(x=>`<div class="row"><span>${esc(x.lib)}<small>${esc(x.r.date||'')} · ${x.k==='achats'?'Achat':x.k==='dep'?'Dépense':'Santé'}</small><b>${F(x.m)}</b></span><button class="sm" type="button" onclick="pxAttribuerCharge('${x.k}','${esc(x.r.id)}')">Affecter à ce lot</button></div>`).join('')}</div>`:'';
+  return `${warn.map(w=>`<div class="pxwarn">⚠️ ${w}</div>`).join('')}${attrib}${attribCharges}<div class="pxs"><table class="pxt">${L('Poussins ('+N(c.nb,0)+' × '+pxF(+r.l.cp||0)+')',F(c.poussins))}${L('Aliment consommé ('+N(+r.l.ali||0)+' kg × '+pxF(+r.l.pa||0)+')',F(c.aliment))}${L('Santé et produits vétérinaires',F(c.sante))}${L('Autres achats rattachés au lot',F(c.achats))}${L('Dépenses rattachées au lot',F(c.dep))}${detCats}${L('Frais supplémentaires saisis ci-dessus',F(r.extras))}${detEx}${L('COÛT TOTAL DU LOT',F(r.total),'tot')}${L('Poussins reçus',N(c.nb,0))}${L('Mortalité',N(c.mort,0))}${L('Poulets survivants',N(r.S,0),'tot')}${L('COÛT DE REVIENT D’UN POULET',r.S?F(r.C):'–','tot')}</table></div>${c.vendus>0?`<p class="pxsm">Déjà vendus vivants et rattachés à ce lot : ${N(c.vendus,0)} poulet(s).</p>`:''}${c.nonAttr>0?`<p class="pxsm">Reste des achats, dépenses et frais de santé non rattachés : ${F(c.nonAttr)}. Ils ne sont pas ajoutés au coût de ce lot tant que tu ne confirmes pas qu'ils le concernent.</p>`:''}`}
  function pxAttribuerSelection(){const e=document.getElementById('pxEntreeAliment');if(!e)return;pxAttribuerAliment(e.value,PX.lot)}
 function pxVif(){const r=pxCalcul();if(!r)return'';if(!r.S)return'<p class="pxsm">Calcul impossible sans poulet survivant.</p>';
  const rows=r.lignes.map(x=>`<tr><td><b>+${x.t} %</b></td><td class="num"><b>${pxF(x.prix)}</b><small>marge sur prix : ${N(x.marge,1)} %</small></td><td class="num pos">${pxF(x.ben)}</td><td class="num pos">${pxF(x.tot)}</td></tr>`).join('');
